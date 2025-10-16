@@ -1,0 +1,7 @@
+image: map_sim_clean.pgm           # keep, but ensure file exists here
+resolution: 0.05                   # ✅ e.g., 5 cm/pixel
+origin: [-7.5, -4.5, 0.15]            # [x, y, yaw]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
+mode: trinary

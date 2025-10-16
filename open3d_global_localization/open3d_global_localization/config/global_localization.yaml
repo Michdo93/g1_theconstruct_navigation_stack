@@ -1,0 +1,24 @@
+open3d_global_localization:
+  ros__parameters:
+    # Map file (use your actual file here)
+    path_map: "/tmp/sim_map.ply"
+
+    # Initial pose [x, y, z, roll, pitch, yaw] in radians
+    initialpose: [0.0, 0.0, 0.2, 0.0, 0.0, 0.0]
+
+    # ICP / filtering params
+    voxelsize_coarse: 0.2
+    voxelsize_fine: 0.05
+    threshold_fitness: 0.9
+    threshold_fitness_init: 0.9
+    pcd_queue_maxsize: 5
+    maxpoints_source: 50000
+    maxpoints_target: 200000
+
+    # IMPORTANT: your code treats this as *seconds per update*.
+    # 0.1 sec ≈ 10 Hz ICP loop.
+    loc_frequence: 0.1
+
+    confidence_loc_th: 0.6
+    dis_updatemap: 5.0
+    save_scan: false

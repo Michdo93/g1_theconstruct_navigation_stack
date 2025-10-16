@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>open3d_registration</name>
+  <version>0.0.1</version>
+  <description>Open3D registration routines packaged as a ROS 2 library.</description>
+
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- CMake find helper for Eigen -->
+  <build_depend>eigen3_cmake_module</build_depend>
+  <exec_depend>eigen3_cmake_module</exec_depend>
+
+  <!-- System deps (provided by your system, not ROS) -->
+  <build_depend>Eigen3</build_depend>
+  <exec_depend>Eigen3</exec_depend>
+  <build_depend>Open3D</build_depend>
+  <exec_depend>Open3D</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
