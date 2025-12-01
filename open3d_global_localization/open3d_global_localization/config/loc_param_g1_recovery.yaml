@@ -1,0 +1,59 @@
+open3d_global_localization:
+  ros__parameters:
+    # --- Map & time ---
+    path_map: "/home/user/ros2_ws/src/open3d_tests/pcds/g1_map_remote.pcd"
+    use_sim_time: True
+
+    # --- Initial pose [x,y,z, roll,pitch,yaw] in radians ---
+    initialpose: [0.0, 0.0, 0.2, 0.0, 0.0, 0.0]
+
+    # --- Queues & voxel sizes ---
+    pcd_queue_maxsize: 10
+    voxelsize_coarse: 0.20
+    voxelsize_fine:  0.12
+
+    # --- ICP loop period (seconds/update) ---
+    # 0.4 s -> ~2.5 Hz
+    loc_frequence: 0.4
+
+    # --- Downsampling caps ---
+    maxpoints_source: 80000
+    maxpoints_target: 400000
+
+    # --- ICP thresholds (tracking vs reset) ---
+    # Normal tracking updates
+    threshold_fitness:      0.45
+    # First update after /initialpose or automatic relocalization
+    threshold_fitness_init: 0.55
+
+    # --- Reset behavior & motion gating ---
+    reset_warmup_scans: 3
+    max_step_m:   1.00      # max translation per accepted update
+    max_step_deg: 10.0      # max rotation per accepted update
+
+    # --- Submap viz window ---
+    submap_extent_xy: 15.0
+    submap_extent_z:  5.0
+
+    # --- Confidence & map update (legacy) ---
+    confidence_loc_th: 0.7
+    dis_updatemap: 3.5
+
+    # --- LOST detection & automatic recovery (NEW) ---
+    # If fitness stays below this value for lost_bad_iterations while not in
+    # reset mode, the node declares "LOST", reseeds the guess, and enters
+    # RELOCALIZING.
+    lost_fitness_threshold: 0.40
+    lost_bad_iterations: 15
+
+    # When LOST, reseed ICP from:
+    #  - true: initialpose param
+    #  - false: last_good_odom2map pose
+    relocalize_to_initial: true
+
+    # --- Misc ---
+    save_scan: false
+    hidden_removal: false    # ignored by node (harmless)
+    filter_odom2map: false   # ignored unless Kalman wired
+    kalman_processVar2: 0.001
+    kalman_estimatedMeasVar2: 0.02

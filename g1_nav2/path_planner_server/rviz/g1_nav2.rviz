@@ -12,6 +12,7 @@ Panels:
         - /GlobalCostmap_Map1/Topic1
         - /GlobalCostmap_Map1/Update Topic1
         - /MapPCD1/Topic1
+        - /PointCloud22
       Splitter Ratio: 0.5
     Tree Height: 505
   - Class: rviz_common/Selection
@@ -60,6 +61,8 @@ Visualization Manager:
         All Enabled: false
         base_link:
           Value: true
+        base_link_nav:
+          Value: true
         body:
           Value: true
         camera_init:
@@ -86,6 +89,8 @@ Visualization Manager:
               body:
                 motion_link:
                   base_link:
+                    base_link_nav:
+                      {}
                     imu_link:
                       livox_frame:
                         {}
@@ -176,7 +181,7 @@ Visualization Manager:
       Color: 255; 255; 255
       Color Transformer: Intensity
       Decay Time: 0
-      Enabled: true
+      Enabled: false
       Invert Rainbow: false
       Max Color: 255; 255; 255
       Max Intensity: 0
@@ -197,7 +202,7 @@ Visualization Manager:
         Value: /cloud_registered
       Use Fixed Frame: true
       Use rainbow: true
-      Value: true
+      Value: false
     - Alpha: 0.30000001192092896
       Class: rviz_default_plugins/Map
       Color Scheme: map
@@ -380,14 +385,14 @@ Visualization Manager:
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
+        Max Value: 2.910667896270752
+        Min Value: -1.173720121383667
         Value: true
       Axis: Z
       Channel Name: intensity
       Class: rviz_default_plugins/PointCloud2
       Color: 255; 255; 255
-      Color Transformer: Intensity
+      Color Transformer: AxisColor
       Decay Time: 0
       Enabled: true
       Invert Rainbow: false
@@ -399,7 +404,7 @@ Visualization Manager:
       Position Transformer: XYZ
       Selectable: true
       Size (Pixels): 3
-      Size (m): 0.10000000149011612
+      Size (m): 0.05000000074505806
       Style: Flat Squares
       Topic:
         Depth: 5
@@ -410,6 +415,34 @@ Visualization Manager:
         Value: /livox/lidar
       Use Fixed Frame: true
       Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 0; 0
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Billboards
+      Line Width: 0.10000000149011612
+      Name: Path
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_plan
       Value: true
   Enabled: true
   Global Options:
@@ -457,16 +490,16 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 12.6458158493042
+      Distance: 10.02669620513916
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.9733323454856873
-        Y: -0.7032771706581116
-        Z: -1.5118666887283325
+        X: -0.1175006777048111
+        Y: 0.008688505738973618
+        Z: -1.5129348039627075
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false

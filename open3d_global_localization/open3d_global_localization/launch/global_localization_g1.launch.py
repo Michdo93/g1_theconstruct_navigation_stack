@@ -42,6 +42,22 @@ def generate_launch_description():
                        'motion_link', 'base_link'],
             output='screen',
         ),
+
+
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            name='baselink_to_navbase',
+            arguments=[
+                '0', '0', '0',       # x y z
+                '0', '0', '1', '0',  # qx qy qz qw  -> 180° around Z
+                'base_link', 'base_link_nav'   # parent, child
+            ],
+            output='screen',
+        ),
+
+        
+
         # MIG Added to connect everything body -> motion_link
         Node(
             package='tf2_ros',

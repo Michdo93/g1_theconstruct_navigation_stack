@@ -5,7 +5,8 @@ import os
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'map_oct15.yaml')
+    #map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'map_oct15.yaml')
+    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'map_nov26.yaml')
 
     return LaunchDescription([
         Node(

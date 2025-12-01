@@ -9,7 +9,8 @@
         <RateController hz="20.0">
           <RecoveryNode number_of_retries="1" name="ComputePathToPose">
             <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
-            <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+            <!-- <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/> -->
+            <Wait wait_duration="0.01"/>
           </RecoveryNode>
         </RateController>
         <RecoveryNode number_of_retries="1" name="FollowPath">

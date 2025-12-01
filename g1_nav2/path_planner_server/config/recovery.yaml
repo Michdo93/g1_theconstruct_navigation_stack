@@ -12,10 +12,11 @@ behavior_server:
     wait:
       plugin: "nav2_behaviors/Wait"
     global_frame: odom
-    robot_base_frame: base_link
+    #robot_base_frame: base_link
+    robot_base_frame: base_link_nav
     transform_timeout: 0.5
     use_sim_time: True
     simulate_ahead_time: 2.0
-    max_rotational_vel: 1.0
-    min_rotational_vel: 0.4
-    rotational_acc_lim: 3.2
+    max_rotational_vel: 0.1
+    min_rotational_vel: 0.01
+    rotational_acc_lim: 1.0

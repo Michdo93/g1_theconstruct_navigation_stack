@@ -23,7 +23,7 @@ def generate_launch_description():
             name='controller_server',
             output='screen',
             parameters=[controller_yaml],
-            remappings=[('cmd_vel', '/g1_1/cmd_vel')]   # <-- add this
+            remappings=[('cmd_vel', '/cmd_vel')]   # <-- add this
         ),
 
         Node(
@@ -39,7 +39,7 @@ def generate_launch_description():
             name='behavior_server',
             parameters=[recovery_yaml],
             output='screen',
-            remappings=[('cmd_vel', '/g1_1/cmd_vel')]   # <-- add this
+            remappings=[('cmd_vel', '/cmd_vel')]   # <-- add this
         ),
 
         Node(

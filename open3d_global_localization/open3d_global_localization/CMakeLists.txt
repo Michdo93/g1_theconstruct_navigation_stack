@@ -19,24 +19,73 @@ find_package(Open3D REQUIRED)
 find_package(open3d_conversions REQUIRED)
 find_package(open3d_registration REQUIRED)
 
-add_executable(global_localization_node src/global_localization_node.cpp)
+# ---------- Original node ----------
+add_executable(global_localization_node
+  src/global_localization_node.cpp
+)
+
 target_include_directories(global_localization_node PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>)
+  $<INSTALL_INTERFACE:include>
+)
+
 ament_target_dependencies(global_localization_node
-  rclcpp nav_msgs sensor_msgs geometry_msgs tf2 tf2_ros tf2_eigen
-  open3d_conversions open3d_registration)
+  rclcpp
+  nav_msgs
+  sensor_msgs
+  geometry_msgs
+  tf2
+  tf2_ros
+  tf2_eigen
+  open3d_conversions
+  open3d_registration
+)
+
 target_link_libraries(global_localization_node
   Eigen3::Eigen
-  Open3D::Open3D)
+  Open3D::Open3D
+)
 
-install(TARGETS global_localization_node
-  DESTINATION lib/${PROJECT_NAME})
+# ---------- New recovery-enabled node ----------
+add_executable(global_localization_node_recovery
+  src/global_localization_node_recovery.cpp
+)
+
+target_include_directories(global_localization_node_recovery PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+
+ament_target_dependencies(global_localization_node_recovery
+  rclcpp
+  nav_msgs
+  sensor_msgs
+  geometry_msgs
+  tf2
+  tf2_ros
+  tf2_eigen
+  open3d_conversions
+  open3d_registration
+)
+
+target_link_libraries(global_localization_node_recovery
+  Eigen3::Eigen
+  Open3D::Open3D
+)
+
+# ---------- Install targets ----------
+install(TARGETS
+  global_localization_node
+  global_localization_node_recovery
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 install(DIRECTORY include/
-  DESTINATION include)
+  DESTINATION include
+)
 
 install(DIRECTORY launch config
-  DESTINATION share/${PROJECT_NAME})
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ament_package()
