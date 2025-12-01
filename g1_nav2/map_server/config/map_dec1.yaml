@@ -1,0 +1,9 @@
+image: map_dec1.pgm
+resolution: 0.05
+origin:
+- -6.93814754486084
+- -2.3232233047485362
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
